@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>SENAFRONT - Portal Oficial</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0f1f14;
+    color: #e0e0e0;
+}
+
+/* NAV */
+nav {
+    background: #1b3a2a;
+    padding: 15px;
+}
+
+.menu-btn {
+    font-size: 28px;
+    cursor: pointer;
+    color: #6bdc8b;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #122b1c;
+    padding-top: 60px;
+    transition: 0.3s;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover {
+    background: #1f3d2b;
+}
+
+/* SECCIONES */
+.page {
+    display: none;
+    padding: 30px;
+}
+
+.active {
+    display: block;
+}
+
+/* HOME CARDS */
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.card-box {
+    background: #1a1a1a;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 500px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.6);
+}
+
+.tag {
+    background: #4b5320;
+    padding: 5px 10px;
+    font-weight: bold;
+    border-radius: 5px;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* BANNER BRIGADAS */
+.banner-brigadas {
+    height: 300px;
+    background: url('https://cdn.discordapp.com/attachments/1468423822922485841/1486609132344709161/Screenshot_20260324_151913_com_android_chrome_ChromeTabbedActivity.jpg?ex=69c62025&is=69c4cea5&hm=a32b33f1b2d0a7fc141b4695ffac8110dabb5aba622ed1d622bb99de266df5a3&') center/cover no-repeat;
+    margin-bottom: 20px;
+}
+
+/* TEXTOS */
+h1 { color: #3fa34d; text-align: center; }
+h2 { color: #6bdc8b; }
+
+/* CARDS */
+.card {
+    background: #1f3d2b;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+}
+
+/* BOTÓN */
+.btn {
+    padding: 12px 25px;
+    background: linear-gradient(45deg, #3fa34d, #0f1f14);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+    <span class="menu-btn" onclick="toggleMenu()">☰</span>
+</nav>
+
+<!-- MENÚ -->
+<div id="menu" class="sidebar">
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('brigadas')">Brigadas</a>
+    <a onclick="showPage('postulacion')">Postulación</a>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+
+    <h1>SENAFRONT</h1>
+
+    <div class="cards-container">
+
+        <!-- MISIÓN -->
+        <div class="card-box">
+            <span class="tag">MISIÓN</span>
+            <p>
+                Proteger la vida, honra, bienes y demás derechos y libertades de quienes se encuentren bajo la jurisdicción del Estado, conservar el orden público, prevenir, reprimir e investigar los hechos delictivos y las faltas, así como proteger las fronteras terrestres y fluviales de la República de Panamá.
+            </p>
+        </div>
+
+        <!-- VISIÓN -->
+        <div class="card-box">
+            <span class="tag">VISIÓN</span>
+            <p>
+                Seremos la principal entidad de la Fuerza Pública capacitada para planificar, organizar y dirigir todas las acciones que garanticen la seguridad del territorio y la población dentro de la jurisdicción soberana de nuestras fronteras, con apego y lealtad al orden constitucional y legal establecido en nuestro territorio.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BRIGADAS -->
+<div id="brigadas" class="page">
+
+    <div class="banner-brigadas"></div>
+
+    <h2>Brigadas del SENAFRONT</h2>
+
+    <div class="card">Primera Brigada Fronteriza</div>
+    <div class="card">Segunda Brigada Médica y Rescate</div>
+    <div class="card">Tercera Brigada de Patrullaje</div>
+    <div class="card">Cuarta Brigada de Búsqueda</div>
+    <div class="card">Quinta Brigada de Fuerzas Especiales</div>
+
+</div>
+
+<!-- POSTULACIÓN -->
+<div id="postulacion" class="page">
+
+    <h2>Postúlate al SENAFRONT</h2>
+
+    <div class="card">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdwp4ysT17H31i4B2y0osc4dLxZ6yxi5wp8FOXzcbSOMGd-fw/viewform?usp=header" target="_blank">
+            <button class="btn">Postularme</button>
+        </a>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+function toggleMenu() {
+    let menu = document.getElementById("menu");
+    menu.style.left = (menu.style.left === "0px") ? "-250px" : "0px";
+}
+
+function showPage(pageId) {
+    let pages = document.querySelectorAll(".page");
+    pages.forEach(p => p.classList.remove("active"));
+
+    document.getElementById(pageId).classList.add("active");
+
+    toggleMenu();
+}
+</script>
+
+</body>
+</html>
